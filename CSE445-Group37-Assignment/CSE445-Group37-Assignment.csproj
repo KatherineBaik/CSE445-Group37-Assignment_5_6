@@ -78,6 +78,9 @@
     <None Include="Connected Services\JAServiceReference\JAService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\JAServiceReference\JAService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\KBServiceReference\KBService.disco" />
     <None Include="Connected Services\KBServiceReference\configuration91.svcinfo" />
     <None Include="Connected Services\KBServiceReference\configuration.svcinfo" />
