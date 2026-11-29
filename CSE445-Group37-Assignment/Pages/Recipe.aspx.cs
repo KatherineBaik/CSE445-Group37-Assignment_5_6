@@ -13,11 +13,43 @@ namespace CSE445_Group37_Assignment.Pages
         protected void Page_Load(object sender, EventArgs e)
         {
             // TODO: fetch recipe data, given member's username and recipe ID?
+            //HttpCookie cookie = Request.Cookies["RecipeBoxUser"];
+            string name = "user1"; //cookie["Username"];
+
+            KBServiceReference.KBServiceClient proxy = new KBServiceReference.KBServiceClient();
+            string data = proxy.GetRecipeData(name, 0); // TODO: Change later
+
+            // clean data by splitting into list
+            string[] formattedData = FormatData(data);
+
+            // populate name
+            LabelName.Text = formattedData[0];
+
             // populate rating data
-            
+            LabelRating.Text = formattedData[1];
+
             // populate table with recipe ingredient data
+            // TODO
 
             // populate text box with instructions data
+            TextBoxInstructions.Text = formattedData[3];
+        }
+
+        // helper to format raw data returned from service call?
+        // this code is very shitty
+        private string[] FormatData(string data)
+        {
+            string[] formatted = new string[4]; // name, rating, ingredients (as string), instructions
+
+            string[] beforeIngredients = data.Split('['); // should split into 2
+            string[] afterIngredients = beforeIngredients[1].Split(']'); // should split into ingredients and instructions
+
+            formatted[0] = beforeIngredients[0].Split(';')[0];
+            formatted[1] = beforeIngredients[0].Split(';')[1];
+            formatted[2] = afterIngredients[0];
+            formatted[3] = afterIngredients[1];
+
+            return formatted;
         }
 
         protected void buttonAddRow_Click(object sender, EventArgs e)

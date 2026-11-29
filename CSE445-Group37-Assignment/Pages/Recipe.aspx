@@ -10,7 +10,7 @@
 <body>
     <form id="formRecipe" runat="server">
         <div>
-            <h1>Recipe title</h1>
+            <h1> <asp:Label ID="LabelName" runat="server">Recipe title</asp:Label> </h1>
             <p><a href="./LoginPage.aspx">Go back to list (FIX THIS LATER!!!)</a></p>
 
             <hr />

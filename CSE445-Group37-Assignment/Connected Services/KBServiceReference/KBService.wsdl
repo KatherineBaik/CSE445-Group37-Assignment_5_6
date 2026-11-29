@@ -30,6 +30,12 @@
   <wsdl:message name="IKBService_DecryptString_OutputMessage">
     <wsdl:part name="parameters" element="tns:DecryptStringResponse" />
   </wsdl:message>
+  <wsdl:message name="IKBService_GetRecipeData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecipeData" />
+  </wsdl:message>
+  <wsdl:message name="IKBService_GetRecipeData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecipeDataResponse" />
+  </wsdl:message>
   <wsdl:portType name="IKBService">
     <wsdl:operation name="AuthenticateUser">
       <wsdl:input wsaw:Action="http://tempuri.org/IKBService/AuthenticateUser" message="tns:IKBService_AuthenticateUser_InputMessage" />
@@ -46,6 +52,10 @@
     <wsdl:operation name="DecryptString">
       <wsdl:input wsaw:Action="http://tempuri.org/IKBService/DecryptString" message="tns:IKBService_DecryptString_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IKBService/DecryptStringResponse" message="tns:IKBService_DecryptString_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecipeData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IKBService/GetRecipeData" message="tns:IKBService_GetRecipeData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IKBService/GetRecipeDataResponse" message="tns:IKBService_GetRecipeData_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IKBService" type="tns:IKBService">
@@ -79,6 +89,15 @@
     </wsdl:operation>
     <wsdl:operation name="DecryptString">
       <soap:operation soapAction="http://tempuri.org/IKBService/DecryptString" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecipeData">
+      <soap:operation soapAction="http://tempuri.org/IKBService/GetRecipeData" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

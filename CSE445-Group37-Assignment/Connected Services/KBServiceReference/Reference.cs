@@ -38,6 +38,12 @@ namespace CSE445_Group37_Assignment.KBServiceReference {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IKBService/DecryptString", ReplyAction="http://tempuri.org/IKBService/DecryptStringResponse")]
         System.Threading.Tasks.Task<string> DecryptStringAsync(string input, string key);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IKBService/GetRecipeData", ReplyAction="http://tempuri.org/IKBService/GetRecipeDataResponse")]
+        string GetRecipeData(string username, int recipeID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IKBService/GetRecipeData", ReplyAction="http://tempuri.org/IKBService/GetRecipeDataResponse")]
+        System.Threading.Tasks.Task<string> GetRecipeDataAsync(string username, int recipeID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -97,6 +103,14 @@ namespace CSE445_Group37_Assignment.KBServiceReference {
         
         public System.Threading.Tasks.Task<string> DecryptStringAsync(string input, string key) {
             return base.Channel.DecryptStringAsync(input, key);
+        }
+        
+        public string GetRecipeData(string username, int recipeID) {
+            return base.Channel.GetRecipeData(username, recipeID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetRecipeDataAsync(string username, int recipeID) {
+            return base.Channel.GetRecipeDataAsync(username, recipeID);
         }
     }
 }
