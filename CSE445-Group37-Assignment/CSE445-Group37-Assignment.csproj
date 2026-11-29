@@ -104,6 +104,7 @@
     <Content Include="Pages\TryIt\KB%27s TryIt.aspx" />
     <Content Include="Pages\RegisterPage.aspx" />
     <Content Include="Pages\TryIt\JA%27s TryIt.aspx" />
+    <Content Include="Pages\UserPage.aspx" />
     <Content Include="Services\KBService.svc" />
     <Content Include="Services\JAService.svc" />
     <Content Include="Web.config" />
@@ -160,6 +161,13 @@
     </Compile>
     <Compile Include="Pages\TryIt\JA%27s TryIt.aspx.designer.cs">
       <DependentUpon>JA%27s TryIt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\UserPage.aspx.cs">
+      <DependentUpon>UserPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\UserPage.aspx.designer.cs">
+      <DependentUpon>UserPage.aspx</DependentUpon>
     </Compile>
     <Compile Include="Services\IJAService.cs" />
     <Compile Include="Services\IKBService.cs" />
