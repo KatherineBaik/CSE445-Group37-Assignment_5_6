@@ -91,6 +91,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <Content Include="Pages\Controls\IngredientsTable.ascx" />
     <Content Include="Member.xml" />
     <None Include="Connected Services\JAServiceReference\JAService.wsdl" />
     <None Include="Connected Services\JAServiceReference\JAService.xsd">
@@ -113,7 +114,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <Content Include="Controls\WelcomeUser.ascx" />
+    <Content Include="Pages\Controls\WelcomeUser.ascx" />
     <Content Include="Pages\CSS\LoginPage.css" />
     <Content Include="Pages\CSS\Recipe.css" />
     <Content Include="Pages\CSS\RegisterPage.css" />
@@ -147,11 +148,18 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
-    <Compile Include="Controls\WelcomeUser.ascx.cs">
+    <Compile Include="Pages\Controls\IngredientsTable.ascx.cs">
+      <DependentUpon>IngredientsTable.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Controls\IngredientsTable.ascx.designer.cs">
+      <DependentUpon>IngredientsTable.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Controls\WelcomeUser.ascx.cs">
       <DependentUpon>WelcomeUser.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Controls\WelcomeUser.ascx.designer.cs">
+    <Compile Include="Pages\Controls\WelcomeUser.ascx.designer.cs">
       <DependentUpon>WelcomeUser.ascx</DependentUpon>
     </Compile>
     <Compile Include="Pages\LoginPage.aspx.cs">

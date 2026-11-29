@@ -129,7 +129,7 @@ namespace CSE445_Group37_Assignment.Services
             recipeIter.Current.MoveToNext(); // on instructions node?
             string instructions = recipeIter.Current.Value;
 
-            return $"Name={name};Rating={rating};Ingredients={ingredients};Instructions={instructions};";
+            return $"{name};{rating};{ingredients};{instructions};";
         }
 
         // helper to get ingredients list
@@ -148,7 +148,7 @@ namespace CSE445_Group37_Assignment.Services
                 ingredientIter.Current.MoveToParent();
                 string name = ingredientIter.Current.Value;
 
-                ingredients += $"Ingredient={name}, Amount={amount}; ";
+                ingredients += $"{name},{amount};";
                 ingredientIter.Current.MoveToParent();
             }
 

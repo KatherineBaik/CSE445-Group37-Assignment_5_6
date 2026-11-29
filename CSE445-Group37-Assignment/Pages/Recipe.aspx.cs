@@ -28,17 +28,9 @@ namespace CSE445_Group37_Assignment.Pages
             // clean data by splitting into list
             string[] formattedData = FormatData(data);
 
-            // populate name
-            LabelName.Text = formattedData[0];
-
-            // populate rating data
-            LabelRating.Text = formattedData[1];
-
-            // populate table with recipe ingredient data
-            // TODO
-
-            // populate text box with instructions data
-            TextBoxInstructions.Text = formattedData[3];
+            LabelName.Text = formattedData[0]; // name
+            LabelRating.Text = formattedData[1]; // rating data
+            TextBoxInstructions.Text = formattedData[3]; // instructions data
         }
 
         // helper to format raw data returned from service call?
@@ -56,58 +48,6 @@ namespace CSE445_Group37_Assignment.Pages
             formatted[3] = afterIngredients[1];
 
             return formatted;
-        }
-
-        protected void buttonAddRow_Click(object sender, EventArgs e)
-        {
-            // get number of rows currently
-            int count = TableIngredients.Rows.Count;
-
-            TableRow row = createTableRow("ingredient name here", "amount", count);
-            TableIngredients.Rows.Add(row);
-
-            // TODO: populate database? given member's username and recipe ID?
-        }
-
-        // helper to create a new row in the table
-        private TableRow createTableRow(string name, string amount, int IDnum)
-        {
-            TableRow row = new TableRow();
-            row.ID = $"row{IDnum}";
-
-            // create table cell for ingredient name
-            TableCell ingredientCell = createTextBoxTableCell(name, 300, "ingredient", IDnum);
-
-            // create table cell for amount of ingredient
-            TableCell amountCell = createTextBoxTableCell(amount, 100, "amount", IDnum);
-
-            // create table cell that has a delete button
-            Button deleteButton = new Button();
-            deleteButton.Text = "delete";
-            deleteButton.ID = $"delete{IDnum}";
-
-            TableCell deleteCell = new TableCell();
-            deleteCell.Controls.Add(deleteButton);
-
-            // add all cells to row
-            row.Controls.Add(ingredientCell);
-            row.Controls.Add(amountCell);
-            row.Controls.Add(deleteCell);
-
-            return row;
-        }
-
-        // helper to create a table cell that has a text box inside of it
-        private TableCell createTextBoxTableCell(string value, int width, string IDtype, int IDnum)
-        {
-            TableCell cell = new TableCell();
-            TextBox textbox = new TextBox();
-            textbox.Width = width;
-            textbox.Text = value;
-            textbox.ID = $"{IDtype}{IDnum}";
-
-            cell.Controls.Add(textbox);
-            return cell;
         }
     }
 }

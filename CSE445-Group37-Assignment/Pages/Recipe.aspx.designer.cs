@@ -42,58 +42,13 @@ namespace CSE445_Group37_Assignment.Pages
         protected global::System.Web.UI.WebControls.Label LabelRating;
 
         /// <summary>
-        /// TableIngredients control.
+        /// MyTable control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Table TableIngredients;
-
-        /// <summary>
-        /// row1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TableRow row1;
-
-        /// <summary>
-        /// ingredient1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox ingredient1;
-
-        /// <summary>
-        /// amount1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox amount1;
-
-        /// <summary>
-        /// delete1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button delete1;
-
-        /// <summary>
-        /// buttonAddRow control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button buttonAddRow;
+        protected global::CSE445_Group37_Assignment.Controls.IngredientsTable MyTable;
 
         /// <summary>
         /// TextBoxInstructions control.
