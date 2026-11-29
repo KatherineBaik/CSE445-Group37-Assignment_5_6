@@ -16,7 +16,7 @@ namespace CSE445_Group37_Assignment.Pages
             //HttpCookie cookie = Request.Cookies["RecipeBoxUser"];
             string name = "user1"; //cookie["Username"];
 
-            KBServiceReference.KBServiceClient proxy = new KBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
             string data = proxy.GetRecipeData(name, 0); // TODO: Change later
 
             // clean data by splitting into list

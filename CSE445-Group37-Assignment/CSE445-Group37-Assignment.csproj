@@ -70,6 +70,27 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\ReleaseJAServiceReference\JAService.wsdl" />
+    <None Include="Connected Services\ReleaseJAServiceReference\JAService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ReleaseJAServiceReference\JAService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ReleaseKBServiceReference\KBService.disco" />
+    <None Include="Connected Services\ReleaseKBServiceReference\configuration91.svcinfo" />
+    <None Include="Connected Services\ReleaseKBServiceReference\configuration.svcinfo" />
+    <None Include="Connected Services\ReleaseKBServiceReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\ReleaseJAServiceReference\JAService.disco" />
+    <None Include="Connected Services\ReleaseJAServiceReference\configuration91.svcinfo" />
+    <None Include="Connected Services\ReleaseJAServiceReference\configuration.svcinfo" />
+    <None Include="Connected Services\ReleaseJAServiceReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Member.xml" />
     <None Include="Connected Services\JAServiceReference\JAService.wsdl" />
     <None Include="Connected Services\JAServiceReference\JAService.xsd">
@@ -112,6 +133,16 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Connected Services\KBServiceReference\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\ReleaseJAServiceReference\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\ReleaseKBServiceReference\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -176,6 +207,13 @@
     <None Include="Connected Services\KBServiceReference\KBService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\ReleaseKBServiceReference\KBService.wsdl" />
+    <None Include="Connected Services\ReleaseKBServiceReference\KBService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ReleaseKBServiceReference\KBService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -190,6 +228,8 @@
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\JAServiceReference\" />
     <WCFMetadataStorage Include="Connected Services\KBServiceReference\" />
+    <WCFMetadataStorage Include="Connected Services\ReleaseJAServiceReference\" />
+    <WCFMetadataStorage Include="Connected Services\ReleaseKBServiceReference\" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Lib\" />
