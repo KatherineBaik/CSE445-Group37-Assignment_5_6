@@ -42,31 +42,40 @@ namespace CSE445_Group37_Assignment.Pages
         protected global::System.Web.UI.WebControls.Table TableIngredients;
 
         /// <summary>
-        /// tbl_name1 control.
+        /// row1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbl_name1;
+        protected global::System.Web.UI.WebControls.TableRow row1;
 
         /// <summary>
-        /// tbl_amount1 control.
+        /// ingredient1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbl_amount1;
+        protected global::System.Web.UI.WebControls.TextBox ingredient1;
 
         /// <summary>
-        /// tbl_delete1 control.
+        /// amount1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button tbl_delete1;
+        protected global::System.Web.UI.WebControls.TextBox amount1;
+
+        /// <summary>
+        /// delete1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button delete1;
 
         /// <summary>
         /// buttonAddRow control.

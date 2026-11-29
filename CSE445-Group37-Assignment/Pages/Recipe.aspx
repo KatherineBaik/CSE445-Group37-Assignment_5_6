@@ -25,21 +25,21 @@
                         <asp:TableHeaderCell>Amount</asp:TableHeaderCell>
                         <asp:TableHeaderCell></asp:TableHeaderCell>
                     </asp:TableRow>
-                    <asp:TableRow>
+                    <asp:TableRow ID="row1">
                         <asp:TableCell>
-                            <asp:TextBox ID="tbl_name1" runat="server" Width="300px">ingredient name here</asp:TextBox>
+                            <asp:TextBox ID="ingredient1" runat="server" Width="300px">ingredient name here</asp:TextBox>
                         </asp:TableCell>
                         <asp:TableCell>
-                            <asp:TextBox ID="tbl_amount1" runat="server" Width="100px">amount</asp:TextBox>
+                            <asp:TextBox ID="amount1" runat="server" Width="100px">amount</asp:TextBox>
                         </asp:TableCell>
                         <asp:TableCell>
-                            <asp:Button ID="tbl_delete1" runat="server" Text="delete"/>
+                            <asp:Button ID="delete1" runat="server" Text="delete"/>
                         </asp:TableCell>
                     </asp:TableRow>
                 </asp:Table>
             </p>
             <p>
-                <asp:Button ID="buttonAddRow"  runat="server" Text="Add row"/>
+                <asp:Button ID="buttonAddRow"  runat="server" Text="Add row" OnClick="buttonAddRow_Click"/>
             </p>
 
 
