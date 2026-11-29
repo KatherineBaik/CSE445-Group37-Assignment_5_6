@@ -12,12 +12,18 @@ namespace CSE445_Group37_Assignment.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // TODO: fetch recipe data, given member's username and recipe ID?
-            //HttpCookie cookie = Request.Cookies["RecipeBoxUser"];
-            string name = "user1"; //cookie["Username"];
+            // fetch recipe data, given member's username and recipe index
 
+            // get username
+            string name = "user1"; // fallback
+            HttpCookie cookie = Request.Cookies["RecipeBoxUser"];
+            if (cookie != null && !string.IsNullOrEmpty(cookie["Username"])) name = cookie["Username"];
+
+            // fetch data
             ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
             string data = proxy.GetRecipeData(name, 0); // TODO: Change later
+
+            if (data == "") return; // early exit
 
             // clean data by splitting into list
             string[] formattedData = FormatData(data);

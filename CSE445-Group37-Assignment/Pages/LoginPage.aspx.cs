@@ -24,8 +24,16 @@ namespace CSE445_Group37_Assignment.Pages
             // otherwise show "username or password is incorrect" message
             if (result)
             {
-                // TODO set cookie here
-                LabelInvalidLogin.Visible = false;
+                // (modified Josh's code) This saves the username in a cookie for 7 days
+                HttpCookie cookie = new HttpCookie("RecipeBoxUser");
+                cookie["Username"] = TextBoxUsername.Text;
+                cookie.Expires = DateTime.Now.AddDays(7);
+                Response.Cookies.Add(cookie);
+
+                //TODO: Redirect to Member Page
+                LabelInvalidLogin.Visible = false; // "../Page#/Member.aspx"
+
+                Response.Redirect("Recipe.aspx"); // remove later
             }
             else
             {
@@ -43,8 +51,14 @@ namespace CSE445_Group37_Assignment.Pages
             // otherwise show "username or password is incorrect" message
             if (result)
             {
-                // TODO set cookie here
-                LabelInvalidLogin.Visible = false;
+                // (modified Josh's code) This saves the username in a cookie for 7 days
+                HttpCookie cookie = new HttpCookie("RecipeBoxUser");
+                cookie["Username"] = TextBoxUsername.Text;
+                cookie.Expires = DateTime.Now.AddDays(7);
+                Response.Cookies.Add(cookie);
+
+                // TODO: Redirect to Staff Page
+                LabelInvalidLogin.Visible = false; // "../Page#/Staff.aspx"
             }
             else
             {
