@@ -11,7 +11,16 @@ namespace CSE445_Group37_Assignment.Services
     [ServiceContract]
     public interface IJAService
     {
-        [OperationContract]
+        // Work by: Josh Azura
+        [OperationContract] // Register user
         bool RegisterUser(string username, string encryptedPassword);
+
+        // Work by: Josh Azura
+        [OperationContract]
+        bool AddOrEditRecipe(string username, string recipeName, string rating, string[] ingredientNames, string[] ingredientAmounts, string instruction);
+
+        // Work by: Josh Azura
+        [OperationContract]
+        bool RemoveRecipe(string username, string recipeName);
     }
 }

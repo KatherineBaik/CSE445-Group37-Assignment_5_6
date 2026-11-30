@@ -100,6 +100,9 @@
     <None Include="Connected Services\JAServiceReference\JAService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\JAServiceReference\JAService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\KBServiceReference\KBService.disco" />
     <None Include="Connected Services\KBServiceReference\configuration91.svcinfo" />
     <None Include="Connected Services\KBServiceReference\configuration.svcinfo" />
@@ -118,11 +121,13 @@
     <Content Include="Pages\CSS\LoginPage.css" />
     <Content Include="Pages\CSS\Recipe.css" />
     <Content Include="Pages\CSS\RegisterPage.css" />
+    <Content Include="Pages\CSS\UserPage.css" />
     <Content Include="Pages\LoginPage.aspx" />
     <Content Include="Pages\Recipe.aspx" />
     <Content Include="Pages\TryIt\KB%27s TryIt.aspx" />
     <Content Include="Pages\RegisterPage.aspx" />
     <Content Include="Pages\TryIt\JA%27s TryIt.aspx" />
+    <Content Include="Pages\UserPage.aspx" />
     <Content Include="Services\KBService.svc" />
     <Content Include="Services\JAService.svc" />
     <Content Include="Web.config" />
@@ -196,6 +201,13 @@
     </Compile>
     <Compile Include="Pages\TryIt\JA%27s TryIt.aspx.designer.cs">
       <DependentUpon>JA%27s TryIt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\UserPage.aspx.cs">
+      <DependentUpon>UserPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\UserPage.aspx.designer.cs">
+      <DependentUpon>UserPage.aspx</DependentUpon>
     </Compile>
     <Compile Include="Services\IJAService.cs" />
     <Compile Include="Services\IKBService.cs" />
