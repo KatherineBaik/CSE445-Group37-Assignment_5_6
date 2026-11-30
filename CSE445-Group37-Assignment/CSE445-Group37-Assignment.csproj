@@ -127,9 +127,9 @@
     <Content Include="Pages\CSS\UserPage.css" />
     <Content Include="Pages\LoginPage.aspx" />
     <Content Include="Pages\Recipe.aspx" />
-    <Content Include="Pages\TryIt\KB%27s TryIt.aspx" />
+    <Content Include="Pages\KB%27s TryIt.aspx" />
     <Content Include="Pages\RegisterPage.aspx" />
-    <Content Include="Pages\TryIt\JA%27s TryIt.aspx" />
+    <Content Include="Pages\JA%27s TryIt.aspx" />
     <Content Include="Pages\UserPage.aspx" />
     <Content Include="Services\KBService.svc" />
     <Content Include="Services\JAService.svc" />
@@ -184,11 +184,11 @@
     <Compile Include="Pages\Recipe.aspx.designer.cs">
       <DependentUpon>Recipe.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Pages\TryIt\KB%27s TryIt.aspx.cs">
+    <Compile Include="Pages\KB%27s TryIt.aspx.cs">
       <DependentUpon>KB%27s TryIt.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\TryIt\KB%27s TryIt.aspx.designer.cs">
+    <Compile Include="Pages\KB%27s TryIt.aspx.designer.cs">
       <DependentUpon>KB%27s TryIt.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\RegisterPage.aspx.cs">
@@ -198,11 +198,11 @@
     <Compile Include="Pages\RegisterPage.aspx.designer.cs">
       <DependentUpon>RegisterPage.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Pages\TryIt\JA%27s TryIt.aspx.cs">
+    <Compile Include="Pages\JA%27s TryIt.aspx.cs">
       <DependentUpon>JA%27s TryIt.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\TryIt\JA%27s TryIt.aspx.designer.cs">
+    <Compile Include="Pages\JA%27s TryIt.aspx.designer.cs">
       <DependentUpon>JA%27s TryIt.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\UserPage.aspx.cs">

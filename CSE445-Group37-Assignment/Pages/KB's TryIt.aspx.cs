@@ -74,6 +74,10 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
                 string data = proxy.GetRecipeData(TextBoxRecipeUsername.Text, index);
 
                 LabelRecipeDataResults.Text = data;
+
+                HttpCookie cookie = new HttpCookie("RecipeBoxUser");
+                cookie["Username"] = TextBoxRecipeUsername.Text;
+                Response.Cookies.Add(cookie);
             }
             catch(Exception ex)
             {

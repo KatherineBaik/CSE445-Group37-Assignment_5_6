@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="KB's TryIt.aspx.cs" Inherits="CSE445_Group37_Assignment.Pages.TryIt.KB_s_TryIt" %>
+<%@ Register Src="Controls/IngredientsTable.ascx" TagPrefix="uc" TagName="MyTable"%>
 
 <!DOCTYPE html>
 
@@ -53,6 +54,9 @@
             <p>index: <asp:TextBox ID="TextBoxRecipeIndex" runat="server"></asp:TextBox> </p>
             <p><asp:Button ID="ButtonGetRecipeData" runat="server" Text="GO" OnClick="ButtonGetRecipeData_Click"/></p>
             <p>Results: <asp:Label ID="LabelRecipeDataResults" runat="server"></asp:Label></p>
+
+            <h2> Ingredients table (use above control to update) </h2>
+            <uc:MyTable ID="MyTable" runat="server"/>
         </div>
     </form>
 </body>
