@@ -10,7 +10,8 @@ using System.Web.UI.WebControls;
 namespace CSE445_Group37_Assignment.Pages
 {
     public partial class UserPage : System.Web.UI.Page
-    {
+    {   
+        // Work by Josh Azura
         // This reads the username from the cookie. Returns null if not logged in.
         private string GetUser()
         {
