@@ -15,7 +15,7 @@
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <UseIISExpress>true</UseIISExpress>
     <Use64BitIISExpress />
-    <IISExpressSSLPort />
+    <IISExpressSSLPort>44360</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
@@ -138,7 +138,6 @@
     <Content Include="Services\CaptchaService.svc" />
     <Content Include="Services\DAService.svc" />
     <Content Include="Pages\StaffPage.aspx" />
-    <Content Include="Staff.xml" />
     <None Include="Connected Services\CaptchaRef\CaptchaService.wsdl" />
     <None Include="Connected Services\CaptchaRef\CaptchaService.xsd">
       <SubType>Designer</SubType>
