@@ -20,8 +20,9 @@ namespace CSE445_Group37_Assignment.Pages
             if (cookie != null && !string.IsNullOrEmpty(cookie["Username"])) name = cookie["Username"];
 
             // fetch data
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
-            string data = proxy.GetRecipeData(name, 0); // TODO: Change later
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
+            int recipeId; int.TryParse(Request.QueryString["id"], out recipeId); // set by the list on UserPage (Dara)
+            string data = proxy.GetRecipeData(name, recipeId);
 
             if (data == "") return; // early exit
 

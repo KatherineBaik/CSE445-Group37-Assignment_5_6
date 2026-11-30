@@ -6,13 +6,30 @@ namespace CSE445_Group37_Assignment
 {
     // Work by: Dara
     // Creates service clients whose address is built from the current request
-    // (e.g. https://localhost:44360/Services/X.svc locally, .../Page0/Services/X.svc on WebStrar),
-    // so the same code works in both places without editing Web.config.
+    // (e.g. http://localhost:52131/Services/X.svc locally, .../Page0/Services/X.svc on WebStrar),
+    // so every page calls the services deployed with this app and they all share one Member.xml.
     public static class ServiceClients
     {
         public static CaptchaRef.CaptchaServiceClient Captcha()
         {
             return new CaptchaRef.CaptchaServiceClient(Binding(), Address("CaptchaService.svc"));
+        }
+
+        public static ReleaseKBServiceReference.KBServiceClient KB()
+        {
+            return new ReleaseKBServiceReference.KBServiceClient(Binding(), Address("KBService.svc"));
+        }
+
+        public static ReleaseJAServiceReference.JAServiceClient JA()
+        {
+            return new ReleaseJAServiceReference.JAServiceClient(Binding(), Address("JAService.svc"));
+        }
+
+        // No generated proxy for DAService: a channel built from the service's own contract
+        // makes the same SOAP call over HTTP.
+        public static Services.IDAService DA()
+        {
+            return new ChannelFactory<Services.IDAService>(Binding(), Address("DAService.svc")).CreateChannel();
         }
 
         private static BasicHttpBinding Binding()

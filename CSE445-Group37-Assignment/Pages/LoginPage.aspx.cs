@@ -17,7 +17,7 @@ namespace CSE445_Group37_Assignment.Pages
         // Work by: Katherine Baik
         protected void ButtonUserLogin_Click(object sender, EventArgs e)
         {
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             bool result = proxy.AuthenticateUser(TextBoxUsername.Text, TextBoxPassword.Text);
 
             // if return true, set session cookie and redirect to next page
@@ -32,7 +32,7 @@ namespace CSE445_Group37_Assignment.Pages
 
                 LabelInvalidLogin.Visible = false;
 
-                Response.Redirect("../Page4/UserPage.aspx");
+                Response.Redirect("UserPage.aspx");
             }
             else
             {
@@ -43,7 +43,7 @@ namespace CSE445_Group37_Assignment.Pages
         // Work by: Katherine Baik
         protected void ButtonStaffLogin_Click(object sender, EventArgs e)
         {
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             bool result = proxy.AuthenticateStaff(TextBoxUsername.Text, TextBoxPassword.Text);
 
             // if return true, set session cookie and redirect to staff page

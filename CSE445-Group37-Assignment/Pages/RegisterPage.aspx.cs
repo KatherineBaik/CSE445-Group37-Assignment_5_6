@@ -42,7 +42,7 @@ namespace CSE445_Group37_Assignment.Pages
             string encrypted = KBUtilities.EncryptString(password, secretKey);
 
             // This asks the JASerivce to create the account and returns a yes or no.
-            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
+            ReleaseJAServiceReference.JAServiceClient proxy = ServiceClients.JA();
             bool registered = proxy.RegisterUser(username, encrypted);
             
 
@@ -60,7 +60,7 @@ namespace CSE445_Group37_Assignment.Pages
             cookie.Expires = DateTime.Now.AddDays(7);
             Response.Cookies.Add(cookie);
             // This redirects to the login page.
-            Response.Redirect("../Page3/LoginPage.aspx");
+            Response.Redirect("LoginPage.aspx");
         }
     }
 }

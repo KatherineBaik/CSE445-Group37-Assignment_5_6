@@ -135,6 +135,7 @@
     <Content Include="Global.asax" />
     <Content Include="Pages\Controls\CaptchaControl.ascx" />
     <Content Include="Services\CaptchaService.svc" />
+    <Content Include="Services\DAService.svc" />
     <None Include="Connected Services\CaptchaRef\CaptchaService.wsdl" />
     <None Include="Connected Services\CaptchaRef\CaptchaService.xsd">
       <SubType>Designer</SubType>
@@ -266,6 +267,10 @@
     </Compile>
     <Compile Include="ServiceClients.cs" />
     <Compile Include="Services\ICaptchaService.cs" />
+    <Compile Include="Services\IDAService.cs" />
+    <Compile Include="Services\DAService.svc.cs">
+      <DependentUpon>DAService.svc</DependentUpon>
+    </Compile>
     <Compile Include="Services\CaptchaService.svc.cs">
       <DependentUpon>CaptchaService.svc</DependentUpon>
     </Compile>

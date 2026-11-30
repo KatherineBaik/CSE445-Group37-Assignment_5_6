@@ -41,6 +41,10 @@ namespace CSE445_Group37_Assignment.Pages
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button ButtonLogout;
 
+        protected global::System.Web.UI.WebControls.BulletedList BulletedListRecipes;
+
+        protected global::System.Web.UI.WebControls.Label LabelNoRecipes;
+
         /// <summary>
         /// TextBoxRecipeName control.
         /// </summary>

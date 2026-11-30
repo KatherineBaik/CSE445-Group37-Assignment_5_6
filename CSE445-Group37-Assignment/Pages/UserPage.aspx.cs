@@ -27,9 +27,27 @@ namespace CSE445_Group37_Assignment.Pages
         {
             if (string.IsNullOrEmpty(GetUser()))
             {
-                Response.Redirect("../Page3/LoginPage.aspx");
+                Response.Redirect("LoginPage.aspx");
             }
         }
+        // Work by: Dara
+        // Fills "My Recipes" from DAService.GetRecipeList. Runs in PreRender (after the button
+        // handlers), so a recipe saved or removed in this same click is already reflected.
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            Services.IDAService proxy = ServiceClients.DA();
+            string[] names = proxy.GetRecipeList(GetUser());
+            ((System.ServiceModel.ICommunicationObject)proxy).Close();
+
+            BulletedListRecipes.Items.Clear();
+            for (int i = 0; i < names.Length; i++)
+            {
+                // The list position is the recipe index Recipe.aspx passes to GetRecipeData.
+                BulletedListRecipes.Items.Add(new ListItem(names[i], "Recipe.aspx?id=" + i));
+            }
+            LabelNoRecipes.Visible = names.Length == 0;
+        }
+
         // This runs when the Save Recipe button is clicked.
         protected void ButtonSave_Click(object sender, EventArgs e)
         {
@@ -44,7 +62,7 @@ namespace CSE445_Group37_Assignment.Pages
                 amounts[i] = p.Length > 1 ? p[1].Trim() : "";
             }
 
-            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
+            ReleaseJAServiceReference.JAServiceClient proxy = ServiceClients.JA();
             bool saved = proxy.AddOrEditRecipe(GetUser(), TextBoxRecipeName.Text.Trim(), TextBoxRating.Text.Trim(), names, amounts, TextBoxInstructions.Text.Trim());
             LabelSaveResult.Text = saved ? "Saved" : "Cannot save recipe.";
         }
@@ -52,7 +70,7 @@ namespace CSE445_Group37_Assignment.Pages
         // This runs when the Remove Recipe button is clicked.
         protected void ButtonRemove_Click(object sender, EventArgs e)
         {
-            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
+            ReleaseJAServiceReference.JAServiceClient proxy = ServiceClients.JA();
             bool removed = proxy.RemoveRecipe(GetUser(), TextBoxRemoveName.Text.Trim());
             LabelRemoveResult.Text = removed ? "Removed" : "Recipe not found";
         }
@@ -63,7 +81,7 @@ namespace CSE445_Group37_Assignment.Pages
             HttpCookie cookie = new HttpCookie("RecipeBoxUser");
             cookie.Expires = DateTime.Now.AddDays(-1);
             Response.Cookies.Add(cookie);
-            Response.Redirect("../Page3/LoginPage.aspx");
+            Response.Redirect("LoginPage.aspx");
         }
     }
 }
