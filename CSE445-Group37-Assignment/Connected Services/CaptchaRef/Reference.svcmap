@@ -19,14 +19,14 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost:64697/CaptchaService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/CaptchaService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="CaptchaService.xsd" MetadataType="Schema" ID="a0c9b6c3-ed33-4cb4-9dc0-ddd40f251b94" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?xsd=xsd0" />
-    <MetadataFile FileName="CaptchaService1.xsd" MetadataType="Schema" ID="67f0126e-11d6-4bec-a0cd-61b79c92543f" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?xsd=xsd1" />
-    <MetadataFile FileName="CaptchaService.disco" MetadataType="Disco" ID="37696c72-3d25-4b22-9afb-09e0b992c096" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?disco" />
-    <MetadataFile FileName="CaptchaService.wsdl" MetadataType="Wsdl" ID="79e56497-00ce-4a1b-bcc7-eccb70bf518f" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?wsdl" />
-    <MetadataFile FileName="CaptchaService2.xsd" MetadataType="Schema" ID="b5d27322-c92a-498f-9b32-b1f160d3e065" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?xsd=xsd2" />
+    <MetadataFile FileName="CaptchaService3.xsd" MetadataType="Schema" ID="c1816f59-269e-4c23-926e-0a35450437b5" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/CaptchaService.svc?xsd=xsd2" />
+    <MetadataFile FileName="CaptchaService31.xsd" MetadataType="Schema" ID="c489d9a9-0efa-4f1e-9691-e1f33a3dc697" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/CaptchaService.svc?xsd=xsd0" />
+    <MetadataFile FileName="CaptchaService1.wsdl" MetadataType="Wsdl" ID="21795eed-cd25-4756-8197-eeb2c5b43207" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/CaptchaService.svc?wsdl" />
+    <MetadataFile FileName="CaptchaService1.disco" MetadataType="Disco" ID="b6295ea2-475a-4076-bc19-75d3f921674c" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/CaptchaService.svc?disco" />
+    <MetadataFile FileName="CaptchaService32.xsd" MetadataType="Schema" ID="3f669e19-3dc6-40b0-b389-78d34911a37a" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/CaptchaService.svc?xsd=xsd1" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

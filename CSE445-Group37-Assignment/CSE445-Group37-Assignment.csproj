@@ -67,6 +67,16 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\CaptchaRef\CaptchaService1.wsdl" />
+    <None Include="Connected Services\CaptchaRef\CaptchaService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CaptchaRef\CaptchaService31.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CaptchaRef\CaptchaService32.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\JAServiceReference\JAService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -94,6 +104,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\CaptchaRef\CaptchaService1.disco" />
     <Content Include="Pages\Controls\IngredientsTable.ascx" />
     <Content Include="Member.xml" />
     <None Include="Connected Services\JAServiceReference\JAService.wsdl" />
@@ -138,17 +149,6 @@
     <Content Include="Services\CaptchaService.svc" />
     <Content Include="Services\DAService.svc" />
     <Content Include="Pages\StaffPage.aspx" />
-    <None Include="Connected Services\CaptchaRef\CaptchaService.wsdl" />
-    <None Include="Connected Services\CaptchaRef\CaptchaService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CaptchaRef\CaptchaService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CaptchaRef\CaptchaService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CaptchaRef\CaptchaService.disco" />
     <None Include="Connected Services\CaptchaRef\configuration91.svcinfo" />
     <None Include="Connected Services\CaptchaRef\configuration.svcinfo" />
     <None Include="Connected Services\CaptchaRef\CSE445_Group37_Assignment.CaptchaRef.CaptchaResult.datasource">

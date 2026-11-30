@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:64697/CaptchaService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CaptchaService" />
+  <xs:import schemaLocation="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/CaptchaService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CaptchaService" />
   <xs:element name="GetCaptcha">
     <xs:complexType>
       <xs:sequence />
