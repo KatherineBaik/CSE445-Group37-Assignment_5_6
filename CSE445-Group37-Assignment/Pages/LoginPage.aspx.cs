@@ -11,13 +11,18 @@ namespace CSE445_Group37_Assignment.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // (Dara) Login redirection: someone already logged in never sees the login page.
+            if (User.Identity.IsAuthenticated)
+            {
+                Response.Redirect(Global.HomePage(User));
+            }
 
         }
 
         // Work by: Katherine Baik
         protected void ButtonUserLogin_Click(object sender, EventArgs e)
         {
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             bool result = proxy.AuthenticateUser(TextBoxUsername.Text, TextBoxPassword.Text);
 
             // if return true, set session cookie and redirect to next page
@@ -32,7 +37,8 @@ namespace CSE445_Group37_Assignment.Pages
 
                 LabelInvalidLogin.Visible = false;
 
-                Response.Redirect("../Page4/UserPage.aspx");
+                Global.SignIn(Response, TextBoxUsername.Text, "Member"); // (Dara) Forms Security login
+                Response.Redirect("UserPage.aspx");
             }
             else
             {
@@ -43,7 +49,7 @@ namespace CSE445_Group37_Assignment.Pages
         // Work by: Katherine Baik
         protected void ButtonStaffLogin_Click(object sender, EventArgs e)
         {
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             bool result = proxy.AuthenticateStaff(TextBoxUsername.Text, TextBoxPassword.Text);
 
             // if return true, set session cookie and redirect to staff page
@@ -56,8 +62,10 @@ namespace CSE445_Group37_Assignment.Pages
                 cookie.Expires = DateTime.Now.AddDays(7);
                 Response.Cookies.Add(cookie);
 
-                // TODO: Redirect to Staff Page
-                LabelInvalidLogin.Visible = false; // "../Page#/Staff.aspx"
+                LabelInvalidLogin.Visible = false;
+
+                Global.SignIn(Response, TextBoxUsername.Text, "Staff"); // (Dara) Forms Security login
+                Response.Redirect("StaffPage.aspx");
             }
             else
             {

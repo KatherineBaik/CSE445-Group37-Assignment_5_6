@@ -23,6 +23,10 @@ namespace CSE445_Group37_Assignment.Pages
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm formRegisterPage;
 
+        protected global::CSE445_Group37_Assignment.Controls.CaptchaControl Captcha1;
+
+        protected global::System.Web.UI.WebControls.Label LabelCaptchaRequired;
+
         /// <summary>
         /// TextBoxUsername control.
         /// </summary>

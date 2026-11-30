@@ -19,7 +19,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
             string input = TextBoxEncrypt.Text;
             string key = TextBoxKey.Text;
             
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             string result = proxy.EncryptString(input, key);
 
             LabelEncryptResult.Text = result;
@@ -29,7 +29,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
         {
             string input = TextBoxDecrypt.Text;
             string key = TextBoxKey.Text;
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             string result = proxy.DecryptString(input, key);
 
             LabelDecryptResult.Text = result;
@@ -37,7 +37,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
 
         protected void ButtonUserLogin_Click(object sender, EventArgs e)
         {
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             bool result = proxy.AuthenticateUser(TextBoxUsername1.Text, TextBoxPassword1.Text);
 
             if (result)
@@ -52,7 +52,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
 
         protected void ButtonStaffLogin_Click(object sender, EventArgs e)
         {
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             bool result = proxy.AuthenticateStaff(TextBoxUsername2.Text, TextBoxPassword2.Text);
 
             if (result)
@@ -67,7 +67,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
 
         protected void ButtonGetRecipeData_Click(object sender, EventArgs e)
         {
-            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = ServiceClients.KB();
             try
             {
                 int index = Convert.ToInt32(TextBoxRecipeIndex.Text);

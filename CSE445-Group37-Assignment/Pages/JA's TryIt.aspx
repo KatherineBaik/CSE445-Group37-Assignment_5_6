@@ -43,7 +43,7 @@
                     <td>Josh Azura</td><td>ASPX page</td><td>RegisterPage</td>
                     <td>username, password, retype</td><td>-</td>
                     <td>Sign-up page. Encrypts locally with the team DLL, calls RegisterUser, sets the cookie.</td>
-                    <td><a href="../RegisterPage.aspx">Open page</a></td>
+                    <td><a href="RegisterPage.aspx">Open page</a></td>
                 </tr>
                 <tr>
                     <td>Josh Azura</td><td>WCF service (SVC)</td><td>AddOrEditRecipe</td>

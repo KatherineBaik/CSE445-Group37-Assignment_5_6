@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UserPage.aspx.cs" Inherits="CSE445_Group37_Assignment.Pages.UserPage" %>
-<%@ Register Src="~/Controls/WelcomeUser.ascx" TagPrefix="uc" TagName="WelcomeUser" %>
+<%@ Register Src="~/Pages/Controls/WelcomeUser.ascx" TagPrefix="uc" TagName="WelcomeUser" %>
 
 <%-- Work by: Josh Azura --%>
 <%-- This is the member User page. It shows the user's recipes and lets them add, edit, and remove recipes. --%>
@@ -18,9 +18,11 @@
             <asp:Button ID="ButtonLogout" runat="server" Text="Logout" OnClick="ButtonLogout_Click" />
             <hr />
 
-            <!-- Recipe list (placeholder until the Get recipe list service exists) -->
+            <!-- Recipe list (Work by: Dara) - filled from DAService.GetRecipeList -->
             <h3>My Recipes</h3>
-            <p>(Your recipe list will show here. Click a recipe name to open its page.)</p>
+            <p>Click a recipe name to open its page.</p>
+            <asp:BulletedList ID="BulletedListRecipes" runat="server" DisplayMode="HyperLink" />
+            <asp:Label ID="LabelNoRecipes" runat="server" Text="You have no recipes yet. Add one below." Visible="False" />
             <hr />
 
             <!-- Add / Edit recipe (uses AddOrEditRecipe) -->

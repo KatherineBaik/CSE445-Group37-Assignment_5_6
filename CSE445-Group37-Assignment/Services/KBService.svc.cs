@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Linq;
+using System.Xml.Linq;
 using System.Xml.XPath;
 
 namespace CSE445_Group37_Assignment.Services
@@ -54,26 +56,10 @@ namespace CSE445_Group37_Assignment.Services
             // encrypt the password
             string encryptedPassword = KBUtilities.EncryptString(password, secretKey);
 
-            // search for member, check username and password
-            XPathDocument dx = new XPathDocument(AppDomain.CurrentDomain.BaseDirectory + "/Staff.xml");
-            XPathNavigator nav = dx.CreateNavigator();
-            XPathNodeIterator iter = nav.Select("//Member");
-
-            while (iter.MoveNext())
-            {
-                iter.Current.MoveToFirstChild();
-                string usernameData = iter.Current.Value;
-                iter.Current.MoveToNext();
-                string passwordData = iter.Current.Value;
-                iter.Current.MoveToParent();
-
-                if (usernameData == username && passwordData == encryptedPassword)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            // (Dara) staff accounts now come from Staff.xml instead of a hard-coded list
+            XDocument staff = XDocument.Load(AppDomain.CurrentDomain.BaseDirectory + "/Staff.xml");
+            return staff.Root.Elements("Staff").Any(s =>
+                (string)s.Element("Username") == username && (string)s.Element("Password") == encryptedPassword);
         }
 
         // Service to expose DLL functions
@@ -172,10 +158,6 @@ namespace CSE445_Group37_Assignment.Services
             return ingredients + "]";
         }
 
-        //UserAccounts["user1"] = KBUtilities.EncryptString("password", secretKey);
-        //UserAccounts["user2"] = KBUtilities.EncryptString("ilikechickennuggets", secretKey);
-        //UserAccounts["user3"] = KBUtilities.EncryptString("abc123", secretKey);
-
-        //StaffAccounts["TA"] = KBUtilities.EncryptString("Cse445!", secretKey);
+        private const string secretKey = "YAHAHA";
     }
 }

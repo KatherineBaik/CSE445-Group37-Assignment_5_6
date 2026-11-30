@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="ccf6e632-dd8e-4dd2-8e84-f646ecafbaf9" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:64697/CaptchaService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="CaptchaService.xsd" MetadataType="Schema" ID="a0c9b6c3-ed33-4cb4-9dc0-ddd40f251b94" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?xsd=xsd0" />
+    <MetadataFile FileName="CaptchaService1.xsd" MetadataType="Schema" ID="67f0126e-11d6-4bec-a0cd-61b79c92543f" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?xsd=xsd1" />
+    <MetadataFile FileName="CaptchaService.disco" MetadataType="Disco" ID="37696c72-3d25-4b22-9afb-09e0b992c096" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?disco" />
+    <MetadataFile FileName="CaptchaService.wsdl" MetadataType="Wsdl" ID="79e56497-00ce-4a1b-bcc7-eccb70bf518f" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?wsdl" />
+    <MetadataFile FileName="CaptchaService2.xsd" MetadataType="Schema" ID="b5d27322-c92a-498f-9b32-b1f160d3e065" SourceId="1" SourceUrl="http://localhost:64697/CaptchaService.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
