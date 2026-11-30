@@ -4,6 +4,7 @@
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
       <xsd:import schemaLocation="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
       <xsd:import schemaLocation="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IJAService_RegisterUser_InputMessage">
@@ -12,16 +13,54 @@
   <wsdl:message name="IJAService_RegisterUser_OutputMessage">
     <wsdl:part name="parameters" element="tns:RegisterUserResponse" />
   </wsdl:message>
+  <wsdl:message name="IJAService_AddOrEditRecipe_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrEditRecipe" />
+  </wsdl:message>
+  <wsdl:message name="IJAService_AddOrEditRecipe_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrEditRecipeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJAService_RemoveRecipe_InputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveRecipe" />
+  </wsdl:message>
+  <wsdl:message name="IJAService_RemoveRecipe_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveRecipeResponse" />
+  </wsdl:message>
   <wsdl:portType name="IJAService">
     <wsdl:operation name="RegisterUser">
       <wsdl:input wsaw:Action="http://tempuri.org/IJAService/RegisterUser" message="tns:IJAService_RegisterUser_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IJAService/RegisterUserResponse" message="tns:IJAService_RegisterUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddOrEditRecipe">
+      <wsdl:input wsaw:Action="http://tempuri.org/IJAService/AddOrEditRecipe" message="tns:IJAService_AddOrEditRecipe_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IJAService/AddOrEditRecipeResponse" message="tns:IJAService_AddOrEditRecipe_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveRecipe">
+      <wsdl:input wsaw:Action="http://tempuri.org/IJAService/RemoveRecipe" message="tns:IJAService_RemoveRecipe_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IJAService/RemoveRecipeResponse" message="tns:IJAService_RemoveRecipe_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IJAService" type="tns:IJAService">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <wsdl:operation name="RegisterUser">
       <soap:operation soapAction="http://tempuri.org/IJAService/RegisterUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddOrEditRecipe">
+      <soap:operation soapAction="http://tempuri.org/IJAService/AddOrEditRecipe" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveRecipe">
+      <soap:operation soapAction="http://tempuri.org/IJAService/RemoveRecipe" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

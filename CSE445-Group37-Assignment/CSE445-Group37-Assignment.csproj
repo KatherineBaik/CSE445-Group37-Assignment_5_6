@@ -70,11 +70,17 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\JAServiceReference\JAService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\ReleaseJAServiceReference\JAService.wsdl" />
     <None Include="Connected Services\ReleaseJAServiceReference\JAService.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ReleaseJAServiceReference\JAService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ReleaseJAServiceReference\JAService2.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ReleaseKBServiceReference\KBService.disco" />
@@ -98,9 +104,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\JAServiceReference\JAService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\JAServiceReference\JAService2.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\KBServiceReference\KBService.disco" />

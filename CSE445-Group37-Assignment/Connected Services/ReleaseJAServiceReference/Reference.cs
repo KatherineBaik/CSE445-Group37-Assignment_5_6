@@ -20,6 +20,18 @@ namespace CSE445_Group37_Assignment.ReleaseJAServiceReference {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IJAService/RegisterUser", ReplyAction="http://tempuri.org/IJAService/RegisterUserResponse")]
         System.Threading.Tasks.Task<bool> RegisterUserAsync(string username, string encryptedPassword);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IJAService/AddOrEditRecipe", ReplyAction="http://tempuri.org/IJAService/AddOrEditRecipeResponse")]
+        bool AddOrEditRecipe(string username, string recipeName, string rating, string[] ingredientNames, string[] ingredientAmounts, string instruction);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IJAService/AddOrEditRecipe", ReplyAction="http://tempuri.org/IJAService/AddOrEditRecipeResponse")]
+        System.Threading.Tasks.Task<bool> AddOrEditRecipeAsync(string username, string recipeName, string rating, string[] ingredientNames, string[] ingredientAmounts, string instruction);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IJAService/RemoveRecipe", ReplyAction="http://tempuri.org/IJAService/RemoveRecipeResponse")]
+        bool RemoveRecipe(string username, string recipeName);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IJAService/RemoveRecipe", ReplyAction="http://tempuri.org/IJAService/RemoveRecipeResponse")]
+        System.Threading.Tasks.Task<bool> RemoveRecipeAsync(string username, string recipeName);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -55,6 +67,22 @@ namespace CSE445_Group37_Assignment.ReleaseJAServiceReference {
         
         public System.Threading.Tasks.Task<bool> RegisterUserAsync(string username, string encryptedPassword) {
             return base.Channel.RegisterUserAsync(username, encryptedPassword);
+        }
+        
+        public bool AddOrEditRecipe(string username, string recipeName, string rating, string[] ingredientNames, string[] ingredientAmounts, string instruction) {
+            return base.Channel.AddOrEditRecipe(username, recipeName, rating, ingredientNames, ingredientAmounts, instruction);
+        }
+        
+        public System.Threading.Tasks.Task<bool> AddOrEditRecipeAsync(string username, string recipeName, string rating, string[] ingredientNames, string[] ingredientAmounts, string instruction) {
+            return base.Channel.AddOrEditRecipeAsync(username, recipeName, rating, ingredientNames, ingredientAmounts, instruction);
+        }
+        
+        public bool RemoveRecipe(string username, string recipeName) {
+            return base.Channel.RemoveRecipe(username, recipeName);
+        }
+        
+        public System.Threading.Tasks.Task<bool> RemoveRecipeAsync(string username, string recipeName) {
+            return base.Channel.RemoveRecipeAsync(username, recipeName);
         }
     }
 }
