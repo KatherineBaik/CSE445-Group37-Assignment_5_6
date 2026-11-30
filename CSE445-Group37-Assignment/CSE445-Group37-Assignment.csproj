@@ -133,6 +133,7 @@
     <Content Include="Pages\UserPage.aspx" />
     <Content Include="Services\KBService.svc" />
     <Content Include="Services\JAService.svc" />
+    <Content Include="Staff.xml" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>

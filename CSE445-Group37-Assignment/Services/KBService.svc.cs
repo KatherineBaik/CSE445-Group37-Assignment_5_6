@@ -12,6 +12,8 @@ namespace CSE445_Group37_Assignment.Services
     // NOTE: In order to launch WCF Test Client for testing this service, please select Service1.svc or Service1.svc.cs at the Solution Explorer and start debugging.
     public class KBService : IKBService
     {
+        private const string secretKey = "YAHAHA";
+
         // If the username and password match up with the database, returns session cookie
         // If not, returns empty string
         public bool AuthenticateUser(string username, string password)
@@ -51,9 +53,24 @@ namespace CSE445_Group37_Assignment.Services
 
             // encrypt the password
             string encryptedPassword = KBUtilities.EncryptString(password, secretKey);
-            if (StaffAccounts.ContainsKey(username) && StaffAccounts[username] == encryptedPassword)
+
+            // search for member, check username and password
+            XPathDocument dx = new XPathDocument(AppDomain.CurrentDomain.BaseDirectory + "/Staff.xml");
+            XPathNavigator nav = dx.CreateNavigator();
+            XPathNodeIterator iter = nav.Select("//Member");
+
+            while (iter.MoveNext())
             {
-                return true;
+                iter.Current.MoveToFirstChild();
+                string usernameData = iter.Current.Value;
+                iter.Current.MoveToNext();
+                string passwordData = iter.Current.Value;
+                iter.Current.MoveToParent();
+
+                if (usernameData == username && passwordData == encryptedPassword)
+                {
+                    return true;
+                }
             }
 
             return false;
@@ -155,21 +172,10 @@ namespace CSE445_Group37_Assignment.Services
             return ingredients + "]";
         }
 
-        // Hard-coded values (needs to be removed later / moved elsewhere)
-        private Dictionary<string, string> StaffAccounts;
+        //UserAccounts["user1"] = KBUtilities.EncryptString("password", secretKey);
+        //UserAccounts["user2"] = KBUtilities.EncryptString("ilikechickennuggets", secretKey);
+        //UserAccounts["user3"] = KBUtilities.EncryptString("abc123", secretKey);
 
-        private const string secretKey = "YAHAHA";
-
-        // Constructor to add user accounts
-        KBService()
-        {
-            StaffAccounts = new Dictionary<string, string>();
-
-            //UserAccounts["user1"] = KBUtilities.EncryptString("password", secretKey);
-            //UserAccounts["user2"] = KBUtilities.EncryptString("ilikechickennuggets", secretKey);
-            //UserAccounts["user3"] = KBUtilities.EncryptString("abc123", secretKey);
-
-            StaffAccounts["TA"] = KBUtilities.EncryptString("Cse445!", secretKey);
-        }
+        //StaffAccounts["TA"] = KBUtilities.EncryptString("Cse445!", secretKey);
     }
 }
