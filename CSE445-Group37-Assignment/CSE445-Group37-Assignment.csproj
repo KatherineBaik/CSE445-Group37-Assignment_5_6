@@ -99,6 +99,7 @@
     <Content Include="Pages\CSS\LoginPage.css" />
     <Content Include="Pages\CSS\Recipe.css" />
     <Content Include="Pages\CSS\RegisterPage.css" />
+    <Content Include="Pages\CSS\UserPage.css" />
     <Content Include="Pages\LoginPage.aspx" />
     <Content Include="Pages\Recipe.aspx" />
     <Content Include="Pages\TryIt\KB%27s TryIt.aspx" />
