@@ -157,7 +157,5 @@ namespace CSE445_Group37_Assignment.Services
 
             return ingredients + "]";
         }
-
-        private const string secretKey = "YAHAHA";
     }
 }
