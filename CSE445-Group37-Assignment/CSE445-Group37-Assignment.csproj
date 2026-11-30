@@ -134,6 +134,30 @@
     <Content Include="Services\KBService.svc" />
     <Content Include="Services\JAService.svc" />
     <Content Include="Web.config" />
+    <Content Include="Default.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Pages\Controls\CaptchaControl.ascx" />
+    <Content Include="Services\CaptchaService.svc" />
+    <None Include="Connected Services\CaptchaRef\CaptchaService.wsdl" />
+    <None Include="Connected Services\CaptchaRef\CaptchaService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CaptchaRef\CaptchaService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CaptchaRef\CaptchaService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CaptchaRef\CaptchaService.disco" />
+    <None Include="Connected Services\CaptchaRef\configuration91.svcinfo" />
+    <None Include="Connected Services\CaptchaRef\configuration.svcinfo" />
+    <None Include="Connected Services\CaptchaRef\CSE445_Group37_Assignment.CaptchaRef.CaptchaResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\CaptchaRef\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Connected Services\JAServiceReference\Reference.cs">
@@ -221,6 +245,33 @@
     <Compile Include="Services\JAService.svc.cs">
       <DependentUpon>JAService.svc</DependentUpon>
     </Compile>
+    <Compile Include="Connected Services\CaptchaRef\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Controls\CaptchaControl.ascx.cs">
+      <DependentUpon>CaptchaControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Controls\CaptchaControl.ascx.designer.cs">
+      <DependentUpon>CaptchaControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ServiceClients.cs" />
+    <Compile Include="Services\ICaptchaService.cs" />
+    <Compile Include="Services\CaptchaService.svc.cs">
+      <DependentUpon>CaptchaService.svc</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Connected Services\KBServiceReference\KBService.wsdl" />
@@ -253,6 +304,7 @@
     <WCFMetadataStorage Include="Connected Services\KBServiceReference\" />
     <WCFMetadataStorage Include="Connected Services\ReleaseJAServiceReference\" />
     <WCFMetadataStorage Include="Connected Services\ReleaseKBServiceReference\" />
+    <WCFMetadataStorage Include="Connected Services\CaptchaRef\" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Lib\" />
