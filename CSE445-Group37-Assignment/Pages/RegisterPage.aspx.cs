@@ -27,6 +27,13 @@ namespace CSE445_Group37_Assignment.Pages
                 return;
             }
 
+            // Work by: Dara - sign up only after the captcha (CaptchaControl / CaptchaService) is solved.
+            LabelCaptchaRequired.Visible = !Captcha1.IsVerified;
+            if (!Captcha1.IsVerified)
+            {
+                return;
+            }
+
             // This reads that the users type on the field.
             string username = TextBoxUsername.Text.Trim();
             string password = TextBoxPassword.Text;
