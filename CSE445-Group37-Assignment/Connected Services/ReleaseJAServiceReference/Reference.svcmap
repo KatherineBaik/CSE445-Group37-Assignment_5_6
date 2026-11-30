@@ -23,6 +23,7 @@
   </MetadataSources>
   <Metadata>
     <MetadataFile FileName="JAService.disco" MetadataType="Disco" ID="06d20d62-6227-445a-b443-073a168614d3" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?disco" />
+    <MetadataFile FileName="JAService2.xsd" MetadataType="Schema" ID="9ef29d01-adc9-4ad7-8d74-a4f9230d51b0" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?xsd=xsd2" />
     <MetadataFile FileName="JAService.xsd" MetadataType="Schema" ID="c7910c7e-5adb-4a72-9114-1f7a0dbaccf1" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?xsd=xsd0" />
     <MetadataFile FileName="JAService1.xsd" MetadataType="Schema" ID="58a98b46-1d14-44ca-a44b-21fb04b9a45c" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?xsd=xsd1" />
     <MetadataFile FileName="JAService.wsdl" MetadataType="Wsdl" ID="18d1db8c-f1b3-44b9-9535-809871e614c3" SourceId="1" SourceUrl="http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website37/Page10/JAService.svc?wsdl" />

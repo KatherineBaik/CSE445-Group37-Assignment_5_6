@@ -25,7 +25,7 @@
     <MetadataFile FileName="JAService.disco" MetadataType="Disco" ID="59eff104-d52c-4d3f-9034-b00dbadae363" SourceId="1" SourceUrl="http://localhost:52131/Services/JAService.svc?disco" />
     <MetadataFile FileName="JAService.wsdl" MetadataType="Wsdl" ID="e088adf1-463d-4d24-b122-a67f76a66a61" SourceId="1" SourceUrl="http://localhost:52131/Services/JAService.svc?wsdl" />
     <MetadataFile FileName="JAService.xsd" MetadataType="Schema" ID="13557e9f-7348-41fe-a1fa-508001ffb2aa" SourceId="1" SourceUrl="http://localhost:52131/Services/JAService.svc?xsd=xsd1" />
-    <MetadataFile FileName="JAService2.xsd" MetadataType="Schema" ID="f30b2922-cb31-41ad-ab2d-34315f14ca9f" SourceId="1" SourceUrl="http://localhost:52131/Services/JAService.svc?xsd=xsd2" />
+    <MetadataFile FileName="JAService2.xsd" MetadataType="Schema" ID="11b1c98a-4e84-47d9-994f-4eac302cf680" SourceId="1" SourceUrl="http://localhost:52131/Services/JAService.svc?xsd=xsd2" />
     <MetadataFile FileName="JAService1.xsd" MetadataType="Schema" ID="73684ded-8b24-4dbb-909b-9579180ad520" SourceId="1" SourceUrl="http://localhost:52131/Services/JAService.svc?xsd=xsd0" />
   </Metadata>
   <Extensions>

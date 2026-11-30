@@ -30,10 +30,9 @@ namespace CSE445_Group37_Assignment.Pages
                 cookie.Expires = DateTime.Now.AddDays(7);
                 Response.Cookies.Add(cookie);
 
-                //TODO: Redirect to Member Page
-                LabelInvalidLogin.Visible = false; // "../Page#/Member.aspx"
+                LabelInvalidLogin.Visible = false;
 
-                Response.Redirect("Recipe.aspx"); // remove later
+                Response.Redirect("../Page4/UserPage.aspx");
             }
             else
             {

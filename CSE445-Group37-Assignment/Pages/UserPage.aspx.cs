@@ -27,7 +27,7 @@ namespace CSE445_Group37_Assignment.Pages
         {
             if (string.IsNullOrEmpty(GetUser()))
             {
-                Response.Redirect("~/Pages/LoginPage.aspx");
+                Response.Redirect("../Page3/LoginPage.aspx");
             }
         }
         // This runs when the Save Recipe button is clicked.
@@ -44,7 +44,7 @@ namespace CSE445_Group37_Assignment.Pages
                 amounts[i] = p.Length > 1 ? p[1].Trim() : "";
             }
 
-            JAServiceReference.JAServiceClient proxy = new JAServiceReference.JAServiceClient();
+            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
             bool saved = proxy.AddOrEditRecipe(GetUser(), TextBoxRecipeName.Text.Trim(), TextBoxRating.Text.Trim(), names, amounts, TextBoxInstructions.Text.Trim());
             LabelSaveResult.Text = saved ? "Saved" : "Cannot save recipe.";
         }
@@ -52,7 +52,7 @@ namespace CSE445_Group37_Assignment.Pages
         // This runs when the Remove Recipe button is clicked.
         protected void ButtonRemove_Click(object sender, EventArgs e)
         {
-            JAServiceReference.JAServiceClient proxy = new JAServiceReference.JAServiceClient();
+            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
             bool removed = proxy.RemoveRecipe(GetUser(), TextBoxRemoveName.Text.Trim());
             LabelRemoveResult.Text = removed ? "Removed" : "Recipe not found";
         }
@@ -63,7 +63,7 @@ namespace CSE445_Group37_Assignment.Pages
             HttpCookie cookie = new HttpCookie("RecipeBoxUser");
             cookie.Expires = DateTime.Now.AddDays(-1);
             Response.Cookies.Add(cookie);
-            Response.Redirect("~/Pages/LoginPage.aspx");
+            Response.Redirect("../Page3/LoginPage.aspx");
         }
     }
 }

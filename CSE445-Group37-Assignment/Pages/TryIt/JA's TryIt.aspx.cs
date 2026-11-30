@@ -26,8 +26,8 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
         {
             string username = TextBoxTestUser.Text.Trim();
             string encrypted = KBUtilities.EncryptString(TextBoxTestPassword.Text, secretKey);
-            
-            JAServiceReference.JAServiceClient proxy = new JAServiceReference.JAServiceClient();
+
+            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
             bool registered = proxy.RegisterUser(username, encrypted);
 
             // This shows whether the account was created or not.
@@ -51,7 +51,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
                 amounts[i] = parts.Length > 1 ? parts[1].Trim() : "";
             }
 
-            JAServiceReference.JAServiceClient proxy = new JAServiceReference.JAServiceClient();
+            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
             bool saved = proxy.AddOrEditRecipe(
                 TextBoxAddUser.Text.Trim(),
                 TextBoxAddRecipeName.Text.Trim(),
@@ -69,7 +69,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
         // This runs when the RemoveRecipe test button is clicked.
         protected void ButtonTestRemoveRecipe_Click(object sender, EventArgs e)
         {
-            JAServiceReference.JAServiceClient proxy = new JAServiceReference.JAServiceClient();
+            ReleaseJAServiceReference.JAServiceClient proxy = new ReleaseJAServiceReference.JAServiceClient();
             bool removed = proxy.RemoveRecipe(
                 TextBoxRemoveUser.Text.Trim(),
                 TextBoxRemoveRecipeName.Text.Trim());
