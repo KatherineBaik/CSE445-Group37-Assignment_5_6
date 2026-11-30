@@ -19,7 +19,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
             string input = TextBoxEncrypt.Text;
             string key = TextBoxKey.Text;
             
-            KBServiceReference.KBServiceClient proxy = new KBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
             string result = proxy.EncryptString(input, key);
 
             LabelEncryptResult.Text = result;
@@ -29,7 +29,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
         {
             string input = TextBoxDecrypt.Text;
             string key = TextBoxKey.Text;
-            KBServiceReference.KBServiceClient proxy = new KBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
             string result = proxy.DecryptString(input, key);
 
             LabelDecryptResult.Text = result;
@@ -37,7 +37,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
 
         protected void ButtonUserLogin_Click(object sender, EventArgs e)
         {
-            KBServiceReference.KBServiceClient proxy = new KBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
             bool result = proxy.AuthenticateUser(TextBoxUsername1.Text, TextBoxPassword1.Text);
 
             if (result)
@@ -52,7 +52,7 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
 
         protected void ButtonStaffLogin_Click(object sender, EventArgs e)
         {
-            KBServiceReference.KBServiceClient proxy = new KBServiceReference.KBServiceClient();
+            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
             bool result = proxy.AuthenticateStaff(TextBoxUsername2.Text, TextBoxPassword2.Text);
 
             if (result)
@@ -62,6 +62,22 @@ namespace CSE445_Group37_Assignment.Pages.TryIt
             else
             {
                 LabelInvalidLogin2.Visible = true;
+            }
+        }
+
+        protected void ButtonGetRecipeData_Click(object sender, EventArgs e)
+        {
+            ReleaseKBServiceReference.KBServiceClient proxy = new ReleaseKBServiceReference.KBServiceClient();
+            try
+            {
+                int index = Convert.ToInt32(TextBoxRecipeIndex.Text);
+                string data = proxy.GetRecipeData(TextBoxRecipeUsername.Text, index);
+
+                LabelRecipeDataResults.Text = data;
+            }
+            catch(Exception ex)
+            {
+                LabelRecipeDataResults.Text = ex.Message;
             }
         }
     }

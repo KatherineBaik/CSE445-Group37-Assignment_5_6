@@ -47,6 +47,12 @@
             <p>Password: <asp:TextBox ID="TextBoxPassword2" runat="server"></asp:TextBox></p>
             <p><asp:Button ID="ButtonStaffLogin" runat="server" Text="Staff Login" OnClick="ButtonStaffLogin_Click" /></p>
             <p><asp:Label ID="LabelInvalidLogin2" runat="server" Text="Username or password is incorrect." Visible="False"></asp:Label></p>
+
+            <h2>Get Recipe Data</h2>
+            <p>Username: <asp:TextBox ID="TextBoxRecipeUsername" runat="server"></asp:TextBox> </p>
+            <p>index: <asp:TextBox ID="TextBoxRecipeIndex" runat="server"></asp:TextBox> </p>
+            <p><asp:Button ID="ButtonGetRecipeData" runat="server" Text="GO" OnClick="ButtonGetRecipeData_Click"/></p>
+            <p>Results: <asp:Label ID="LabelRecipeDataResults" runat="server"></asp:Label></p>
         </div>
     </form>
 </body>
