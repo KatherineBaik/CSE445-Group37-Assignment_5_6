@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Work by: Dara. Staff accounts, added by the administrator by editing this file.
+     Passwords are encrypted locally with the team DLL: KBUtilities.EncryptString(password, "YAHAHA").
+     TA / Cse445! is the grader account. -->
+<StaffMembers>
+	<Staff>
+		<Username>TA</Username>
+		<Password>GjItdXx0eA==</Password>
+	</Staff>
+</StaffMembers>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Web.UI;
 
 namespace CSE445_Group37_Assignment
@@ -9,7 +9,7 @@ namespace CSE445_Group37_Assignment
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Show which captcha service address this app is calling (set in Web.config).
+            // Show which captcha service address this app is calling (built from this page's URL).
             CaptchaRef.CaptchaServiceClient client = ServiceClients.Captcha();
             LabelServiceUrl.Text = client.Endpoint.Address.Uri.ToString();
 
@@ -17,6 +17,10 @@ namespace CSE445_Group37_Assignment
             LabelStartTime.Text = Application["StartTime"] + "";
             LabelVisitors.Text = Application["VisitorCount"] + "";
             LabelSessionStart.Text = Session["SessionStart"] + "";
+
+            // Role attached by Global.asax Application_PostAuthenticateRequest
+            LabelLogin.Text = !User.Identity.IsAuthenticated ? "not logged in"
+                : Server.HtmlEncode(User.Identity.Name) + " (" + (User.IsInRole("Staff") ? "Staff" : "Member") + ")";
         }
 
         // TryIt 1: call GetCaptcha and show the token and image.
@@ -37,6 +41,17 @@ namespace CSE445_Group37_Assignment
             CaptchaRef.CaptchaServiceClient client = ServiceClients.Captcha();
             bool ok = client.VerifyCaptcha(TextBoxToken.Text.Trim(), TextBoxTestAnswer.Text);
             LabelVerifyResult.Text = ok.ToString();
+        }
+
+        // TryIt 2: call DAService.GetRecipeList for the typed username.
+        protected void ButtonGetRecipeList_Click(object sender, EventArgs e)
+        {
+            Services.IDAService proxy = ServiceClients.DA();
+            string[] names = proxy.GetRecipeList(TextBoxListUser.Text.Trim());
+            ((System.ServiceModel.ICommunicationObject)proxy).Close();
+
+            LabelRecipeList.Text = names.Length == 0 ? "(empty array)"
+                : Server.HtmlEncode("[" + string.Join(", ", names) + "]");
         }
     }
 }

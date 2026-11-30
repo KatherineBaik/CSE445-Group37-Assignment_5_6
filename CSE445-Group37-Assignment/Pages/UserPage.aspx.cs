@@ -81,6 +81,7 @@ namespace CSE445_Group37_Assignment.Pages
             HttpCookie cookie = new HttpCookie("RecipeBoxUser");
             cookie.Expires = DateTime.Now.AddDays(-1);
             Response.Cookies.Add(cookie);
+            System.Web.Security.FormsAuthentication.SignOut(); // (Dara) end the Forms Security login too
             Response.Redirect("LoginPage.aspx");
         }
     }

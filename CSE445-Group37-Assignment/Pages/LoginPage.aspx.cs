@@ -11,6 +11,11 @@ namespace CSE445_Group37_Assignment.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // (Dara) Login redirection: someone already logged in never sees the login page.
+            if (User.Identity.IsAuthenticated)
+            {
+                Response.Redirect(Global.HomePage(User));
+            }
 
         }
 
@@ -32,6 +37,7 @@ namespace CSE445_Group37_Assignment.Pages
 
                 LabelInvalidLogin.Visible = false;
 
+                Global.SignIn(Response, TextBoxUsername.Text, "Member"); // (Dara) Forms Security login
                 Response.Redirect("UserPage.aspx");
             }
             else
@@ -56,8 +62,10 @@ namespace CSE445_Group37_Assignment.Pages
                 cookie.Expires = DateTime.Now.AddDays(7);
                 Response.Cookies.Add(cookie);
 
-                // TODO: Redirect to Staff Page
-                LabelInvalidLogin.Visible = false; // "../Page#/Staff.aspx"
+                LabelInvalidLogin.Visible = false;
+
+                Global.SignIn(Response, TextBoxUsername.Text, "Staff"); // (Dara) Forms Security login
+                Response.Redirect("StaffPage.aspx");
             }
             else
             {

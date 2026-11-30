@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Linq;
+using System.Xml.Linq;
 using System.Xml.XPath;
 
 namespace CSE445_Group37_Assignment.Services
@@ -51,12 +53,11 @@ namespace CSE445_Group37_Assignment.Services
 
             // encrypt the password
             string encryptedPassword = KBUtilities.EncryptString(password, secretKey);
-            if (StaffAccounts.ContainsKey(username) && StaffAccounts[username] == encryptedPassword)
-            {
-                return true;
-            }
 
-            return false;
+            // (Dara) staff accounts now come from Staff.xml instead of a hard-coded list
+            XDocument staff = XDocument.Load(AppDomain.CurrentDomain.BaseDirectory + "/Staff.xml");
+            return staff.Root.Elements("Staff").Any(s =>
+                (string)s.Element("Username") == username && (string)s.Element("Password") == encryptedPassword);
         }
 
         // Service to expose DLL functions
@@ -155,21 +156,6 @@ namespace CSE445_Group37_Assignment.Services
             return ingredients + "]";
         }
 
-        // Hard-coded values (needs to be removed later / moved elsewhere)
-        private Dictionary<string, string> StaffAccounts;
-
         private const string secretKey = "YAHAHA";
-
-        // Constructor to add user accounts
-        KBService()
-        {
-            StaffAccounts = new Dictionary<string, string>();
-
-            //UserAccounts["user1"] = KBUtilities.EncryptString("password", secretKey);
-            //UserAccounts["user2"] = KBUtilities.EncryptString("ilikechickennuggets", secretKey);
-            //UserAccounts["user3"] = KBUtilities.EncryptString("abc123", secretKey);
-
-            StaffAccounts["TA"] = KBUtilities.EncryptString("Cse445!", secretKey);
-        }
     }
 }
